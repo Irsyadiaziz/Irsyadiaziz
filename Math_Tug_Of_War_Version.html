@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mart Tug of War</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+:root{
+  --sky:#87CEEB;--sky2:#4A90D9;
+  --ground:#8B6914;--grass:#4CAF50;--grass2:#2E7D32;
+  --blue-team:#1565C0;--blue-light:#42A5F5;
+  --red-team:#B71C1C;--red-light:#EF5350;
+  --gold:#FFD600;--gold2:#FF8F00;
+  --green-btn:#2E7D32;--green-btn2:#43A047;
+  --yellow-btn:#F9A825;--yellow-btn2:#FFD54F;
+  --purple-btn:#4A148C;--purple-btn2:#7B1FA2;
+  --wood:#8D5524;--wood2:#A0522D;--wood3:#6D3B17;
+  --parchment:#FFF8E1;--parchment2:#FFECB3;
+  --chalk:#fff;
+  --text-dark:#1A237E;
+  --rope-c:#C8A96E;--rope-dark:#7B5A1E;
+}
+
+html,body{width:100%;height:100%;overflow:hidden;background:#000;}
+
+#game{
+  position:relative;width:100%;height:100%;
+  margin:auto;overflow:hidden;
+  font-family:'Nunito',sans-serif;
+}
+
+.bg{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#87CEEB 0%,#B0E0E6 45%,#c8e6c9 45%,#a5d6a7 52%,#8B6914 52%,#6D4C1A 100%);
+}
+
+.cloud{position:absolute;background:white;border-radius:50px;opacity:0.9;}
+.c1{width:120px;height:40px;top:6%;left:5%;animation:cloudMove 20s linear infinite;}
+.c2{width:80px;height:28px;top:10%;left:20%;animation:cloudMove 25s linear infinite 5s;}
+.c3{width:150px;height:45px;top:4%;left:55%;animation:cloudMove 18s linear infinite 2s;}
+.c4{width:100px;height:32px;top:12%;left:75%;animation:cloudMove 22s linear infinite 8s;}
+.c1::before,.c2::before,.c3::before,.c4::before{content:'';position:absolute;background:white;border-radius:50%;}
+.c1::before{width:70px;height:55px;top:-25px;left:20px;}
+.c3::before{width:90px;height:65px;top:-30px;left:30px;}
+.c2::before{width:50px;height:40px;top:-18px;left:15px;}
+.c4::before{width:60px;height:48px;top:-22px;left:20px;}
+@keyframes cloudMove{0%{transform:translateX(0)}50%{transform:translateX(15px)}100%{transform:translateX(0)}}
+
+.tree{position:absolute;bottom:48%;}
+.tree-trunk{width:18px;height:40px;background:var(--wood2);border-radius:3px;margin:0 auto;}
+.tree-foliage{position:relative;margin:0 auto;}
+.tree-foliage::before{content:'';display:block;width:60px;height:50px;background:var(--grass2);border-radius:50% 50% 40% 40%;margin:0 auto;}
+.tree-foliage::after{content:'';display:block;width:75px;height:45px;background:var(--grass);border-radius:50% 50% 40% 40%;margin:-15px auto 0;}
+.tree-l1{left:2%;transform:scale(0.8);}
+.tree-l2{left:10%;transform:scale(1.1);}
+.tree-r1{right:2%;transform:scale(0.8);}
+.tree-r2{right:10%;transform:scale(1.1);}
+
+.post{position:absolute;bottom:42%;width:28px;background:var(--wood3);border-radius:4px 4px 2px 2px;}
+.post::after{content:'';position:absolute;top:0;left:-4px;right:-4px;height:18px;background:var(--wood2);border-radius:4px;}
+.post-l{left:12%;height:90px;}
+.post-r{right:12%;height:90px;}
+
+.grass-strip{position:absolute;bottom:48%;left:0;right:0;height:22px;background:var(--grass);border-radius:0 0 50% 50% / 0 0 10px 10px;}
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;}
+.screen.active{display:flex;}
+
+/* MAIN MENU */
+.menu-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.2rem,7vw,3.6rem);
+  color:var(--gold);
+  text-shadow:3px 3px 0 var(--gold2),-2px -2px 0 #fff,4px 4px 8px rgba(0,0,0,0.5);
+  letter-spacing:2px;line-height:1.1;text-align:center;
+}
+.menu-subtitle{font-size:0.8rem;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,0.7);letter-spacing:3px;text-transform:uppercase;margin-top:4px;text-align:center;}
+.menu-btns{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px;}
+.mbtn{
+  display:flex;align-items:center;gap:10px;
+  width:200px;padding:12px 20px;
+  border:none;border-radius:50px;cursor:pointer;
+  font-family:'Fredoka One',cursive;font-size:1.2rem;color:#fff;
+  text-shadow:1px 1px 2px rgba(0,0,0,0.4);
+  box-shadow:0 5px 0 rgba(0,0,0,0.3),0 8px 12px rgba(0,0,0,0.2);
+  transition:transform 0.1s,box-shadow 0.1s;
+  border:3px solid rgba(255,255,255,0.3);
+}
+.mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,0.3);}
+.mbtn-start{background:linear-gradient(180deg,#4CAF50,#2E7D32);}
+.mbtn-help{background:linear-gradient(180deg,#7B1FA2,#4A148C);}
+.mbtn-icon{font-size:1.4rem;}
+
+/* PANEL */
+.panel{
+  background:var(--parchment);border-radius:20px;
+  border:4px solid var(--wood2);
+  box-shadow:0 8px 24px rgba(0,0,0,0.4),inset 0 2px 0 rgba(255,255,255,0.5);
+  padding:20px 24px;position:relative;z-index:2;
+}
+.panel-header{
+  background:linear-gradient(180deg,#283593,#1A237E);
+  color:var(--gold);font-family:'Fredoka One',cursive;font-size:1.4rem;
+  text-align:center;padding:8px 20px;border-radius:30px;
+  margin-bottom:16px;border:3px solid var(--gold);
+  box-shadow:0 3px 8px rgba(0,0,0,0.3);letter-spacing:1px;
+}
+.panel-sub{text-align:center;color:var(--gold2);font-size:0.8rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+
+/* TEAM SELECT */
+.teams-row{display:flex;gap:20px;align-items:center;justify-content:center;}
+.team-card{
+  width:160px;border-radius:16px;border:4px solid transparent;
+  padding:12px;cursor:pointer;transition:transform 0.15s,border-color 0.15s;
+}
+.team-card.blue-card{background:linear-gradient(160deg,#5C6BC0,#1565C0);border-color:var(--blue-light);}
+.team-card.red-card{background:linear-gradient(160deg,#EF5350,#B71C1C);border-color:var(--red-light);}
+.team-card.selected{transform:scale(1.05);box-shadow:0 0 0 4px var(--gold),0 8px 20px rgba(0,0,0,0.4);}
+.team-card:hover{transform:scale(1.03);}
+.team-card-title{font-family:'Fredoka One',cursive;font-size:1rem;color:#fff;text-align:center;margin-bottom:8px;}
+.team-art{height:80px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(0,0,0,0.2);border-radius:10px;margin-bottom:8px;}
+.team-choose-btn{
+  width:100%;padding:6px;border-radius:20px;border:2px solid rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.15);color:#fff;
+  font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;
+}
+.team-card.selected .team-choose-btn{background:rgba(255,255,255,0.3);}
+.vs-badge{font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--gold);text-shadow:2px 2px 0 var(--gold2);}
+
+.math-tip{
+  background:var(--gold);border-radius:12px;padding:10px 14px;margin-top:14px;
+  display:flex;gap:10px;align-items:center;border:2px solid var(--wood2);max-width:420px;
+}
+.math-tip-icon{font-size:1.6rem;}
+.math-tip-text{font-size:0.78rem;color:var(--text-dark);font-weight:800;line-height:1.4;}
+
+.nav-row{display:flex;gap:10px;margin-top:14px;justify-content:center;}
+.nav-btn{
+  padding:10px 24px;border-radius:30px;border:3px solid rgba(255,255,255,0.3);
+  font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,0.3);transition:transform 0.1s;color:#fff;
+}
+.nav-btn:active{transform:translateY(2px);}
+.btn-back{background:linear-gradient(180deg,#5C6BC0,#283593);}
+.btn-next{background:linear-gradient(180deg,#43A047,#2E7D32);}
+
+/* MODE SELECT */
+.mode-cards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.mode-card{
+  background:var(--parchment2);border:3px solid var(--wood2);
+  border-radius:14px;padding:14px 12px;width:110px;cursor:pointer;
+  text-align:center;transition:transform 0.15s,box-shadow 0.15s;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+.mode-card:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,0.25);}
+.mode-card.selected{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold);}
+.mode-icon{font-size:2rem;display:block;margin-bottom:6px;}
+.mode-name{font-family:'Fredoka One',cursive;font-size:0.9rem;color:var(--text-dark);}
+.mode-desc{font-size:0.62rem;color:#555;margin-top:4px;line-height:1.3;}
+
+/* INSTRUCTION */
+.instruction-box{
+  background:var(--gold);border:5px solid #000;border-radius:20px;
+  padding:22px 28px;max-width:480px;box-shadow:6px 6px 0 #000;position:relative;z-index:2;
+}
+.instruction-header{
+  background:var(--wood2);color:#fff;font-family:'Fredoka One',cursive;font-size:1.3rem;
+  text-align:center;padding:8px 20px;border-radius:10px;
+  margin-bottom:14px;border:3px solid #000;
+}
+.instruction-list{list-style:none;padding:0;}
+.instruction-list li{
+  font-family:'Fredoka One',cursive;font-size:0.9rem;
+  color:var(--text-dark);padding:5px 0;
+  border-bottom:1px dashed rgba(0,0,0,0.2);
+}
+.instruction-list li:last-child{border:none;}
+.ok-btn{
+  display:block;width:160px;margin:16px auto 0;padding:10px;
+  background:var(--wood2);color:#fff;font-family:'Fredoka One',cursive;font-size:1.1rem;
+  border:3px solid #000;border-radius:30px;cursor:pointer;
+  box-shadow:4px 4px 0 #000;transition:transform 0.1s;text-align:center;
+}
+.ok-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000;}
+
+/* COUNTDOWN */
+.countdown-num{
+  font-family:'Fredoka One',cursive;font-size:8rem;color:var(--gold);
+  text-shadow:4px 4px 0 var(--gold2),-3px -3px 0 #fff;
+  animation:cdPulse 1s ease-out;position:relative;z-index:2;text-align:center;
+}
+@keyframes cdPulse{0%{transform:scale(1.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.countdown-label{font-family:'Fredoka One',cursive;font-size:1.1rem;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,0.6);margin-top:10px;text-align:center;z-index:2;}
+
+/* GAMEPLAY */
+#s-game{justify-content:flex-start;padding:0;}
+
+.hud{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:8px 10px;z-index:10;
+}
+.hud-team{display:flex;flex-direction:column;align-items:center;min-width:110px;}
+.hud-team-box{
+  padding:6px 14px 6px 10px;border-radius:8px;
+  font-family:'Fredoka One',cursive;font-size:1rem;color:#fff;
+  display:flex;align-items:center;gap:6px;
+  border:2px solid rgba(255,255,255,0.3);
+  box-shadow:0 3px 8px rgba(0,0,0,0.3);min-width:100px;
+}
+.hud-blue{background:linear-gradient(135deg,#283593,#1565C0);}
+.hud-red{background:linear-gradient(135deg,#B71C1C,#C62828);}
+.hud-score{
+  margin-top:3px;background:rgba(0,0,0,0.4);border-radius:6px;
+  padding:3px 10px;font-family:'Fredoka One',cursive;font-size:1.1rem;color:#fff;
+  border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;gap:4px;
+}
+.hud-center{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.hud-timer-box{
+  background:rgba(0,0,0,0.55);border:2px solid rgba(255,255,255,0.3);
+  border-radius:8px;padding:4px 14px;
+  font-family:'Fredoka One',cursive;font-size:1.1rem;color:#fff;
+  display:flex;align-items:center;gap:6px;
+}
+.hud-round{font-size:0.7rem;color:rgba(255,255,255,0.8);letter-spacing:2px;text-transform:uppercase;}
+.hud-icon-btn{
+  width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);
+  background:rgba(255,180,0,0.85);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);transition:transform 0.1s;
+}
+.hud-icon-btn:active{transform:scale(0.9);}
+
+.characters{
+  position:absolute;bottom:44%;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 8%;z-index:4;
+}
+.char{font-size:clamp(3rem,8vw,5rem);line-height:1;transition:transform 0.3s;}
+.char.pulling-left{animation:pullLeft 0.4s ease-in-out;}
+.char.pulling-right{animation:pullRight 0.4s ease-in-out;}
+@keyframes pullLeft{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes pullRight{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+.rope-area{
+  position:absolute;bottom:46%;left:0;right:0;height:20px;z-index:3;display:flex;align-items:center;
+}
+.rope-line{
+  position:absolute;left:0;right:0;height:12px;
+  background:repeating-linear-gradient(90deg,var(--rope-c) 0,var(--rope-c) 15px,var(--rope-dark) 15px,var(--rope-dark) 22px);
+  border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,0.3);
+}
+.rope-flag{
+  position:absolute;width:24px;height:30px;background:#C62828;
+  clip-path:polygon(0 0,100% 15%,100% 85%,0 100%);
+  top:-18px;transform:translateX(-50%);
+  transition:left 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:5;filter:drop-shadow(2px 2px 3px rgba(0,0,0,0.4));
+}
+.win-marker{position:absolute;top:-10px;bottom:-10px;width:4px;background:rgba(255,255,255,0.6);border-radius:2px;}
+.win-marker-l{left:18%;}
+.win-marker-r{right:18%;}
+
+.power-section{
+  position:absolute;bottom:36%;left:50%;transform:translateX(-50%);
+  width:280px;z-index:6;text-align:center;
+}
+.power-label{font-family:'Fredoka One',cursive;font-size:0.7rem;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,0.7);letter-spacing:2px;margin-bottom:3px;}
+.power-bar-wrap{
+  height:18px;border-radius:9px;background:var(--red-team);
+  border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.4);overflow:hidden;position:relative;
+}
+.power-bar-blue{
+  height:100%;background:var(--blue-team);border-radius:9px 0 0 9px;
+  transition:width 0.5s ease;position:relative;
+}
+.power-pct-blue{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:0.7rem;color:#fff;}
+.power-pct-red{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:0.7rem;color:#fff;}
+
+.blackboard{
+  position:absolute;top:14%;left:50%;transform:translateX(-50%);
+  z-index:7;background:#1B5E20;
+  border:8px solid var(--wood2);border-radius:6px;
+  width:min(300px,70%);padding:12px 16px;
+  box-shadow:4px 4px 12px rgba(0,0,0,0.5),inset 0 0 30px rgba(0,0,0,0.2);
+}
+.bb-header{
+  background:rgba(255,255,255,0.12);border-radius:20px;padding:3px 12px;
+  font-family:'Fredoka One',cursive;font-size:0.75rem;color:rgba(255,255,255,0.8);
+  text-align:center;letter-spacing:2px;margin-bottom:6px;border:1px solid rgba(255,255,255,0.15);
+}
+.bb-question{
+  font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,5vw,2.6rem);
+  color:var(--chalk);text-align:center;text-shadow:0 0 8px rgba(255,255,255,0.3);letter-spacing:2px;
+}
+.bb-answer-reveal{
+  margin-top:4px;background:rgba(76,175,80,0.3);border:2px solid rgba(76,175,80,0.6);
+  border-radius:20px;padding:4px 14px;font-family:'Fredoka One',cursive;font-size:0.8rem;
+  color:#A5D6A7;text-align:center;display:none;align-items:center;gap:6px;justify-content:center;
+}
+.bb-answer-reveal.show{display:flex;}
+
+.answer-area{
+  position:absolute;bottom:6%;left:50%;transform:translateX(-50%);
+  z-index:7;width:min(380px,90%);
+}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ans-btn{
+  padding:14px 10px;border-radius:12px;border:3px solid #3949AB;
+  background:linear-gradient(180deg,#5C6BC0,#3949AB);
+  color:#fff;font-family:'Fredoka One',cursive;font-size:1.5rem;cursor:pointer;
+  box-shadow:0 4px 0 #1A237E,0 6px 10px rgba(0,0,0,0.3);transition:transform 0.1s,box-shadow 0.1s;
+  position:relative;
+}
+.ans-btn:hover:not(:disabled){filter:brightness(1.1);}
+.ans-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #1A237E;}
+.ans-btn.correct{background:linear-gradient(180deg,#66BB6A,#2E7D32);border-color:#1B5E20;box-shadow:0 4px 0 #1B5E20;}
+.ans-btn.wrong{background:linear-gradient(180deg,#EF5350,#B71C1C);border-color:#7F0000;box-shadow:0 4px 0 #7F0000;}
+.ans-btn:disabled{cursor:default;opacity:0.85;}
+
+.feedback-banner{
+  position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+  z-index:20;pointer-events:none;
+  font-family:'Fredoka One',cursive;font-size:1.6rem;
+  padding:10px 24px;border-radius:12px;border:3px solid #000;
+  box-shadow:4px 4px 0 rgba(0,0,0,0.4);display:none;text-align:center;
+}
+.feedback-banner.right{background:#fff;color:#1B5E20;display:block;animation:feedPop 1.2s ease-out forwards;}
+.feedback-banner.wrong{background:#fff;color:#B71C1C;display:block;animation:feedPop 1.2s ease-out forwards;}
+@keyframes feedPop{0%{transform:translate(-50%,-50%) scale(0);opacity:1}70%{transform:translate(-50%,-50%) scale(1.05);opacity:1}100%{transform:translate(-50%,-50%) scale(0.8);opacity:0}}
+
+/* MODAL */
+.modal-bg{
+  position:absolute;inset:0;background:rgba(0,0,0,0.6);
+  z-index:50;display:none;align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:var(--parchment);border:4px solid var(--wood2);border-radius:20px;
+  padding:24px 28px;max-width:340px;width:90%;text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);
+}
+.modal-icon{font-size:3rem;margin-bottom:8px;display:block;}
+.modal-title{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--text-dark);margin-bottom:6px;}
+.modal-body{font-size:0.85rem;color:#555;margin-bottom:18px;line-height:1.5;}
+.modal-btns{display:flex;gap:10px;justify-content:center;}
+.modal-btns button{
+  flex:1;max-width:130px;padding:10px;border-radius:20px;
+  border:3px solid rgba(0,0,0,0.15);
+  font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;
+  box-shadow:0 3px 0 rgba(0,0,0,0.2);transition:transform 0.1s;
+}
+.modal-btns button:active{transform:translateY(2px);}
+.btn-modal-cancel{background:linear-gradient(180deg,#5C6BC0,#283593);color:#fff;}
+.btn-modal-ok{background:linear-gradient(180deg,#FFB300,#E65100);color:#fff;}
+
+/* RESULT */
+#s-result{}
+.result-panel{
+  background:var(--parchment);border:4px solid var(--wood2);border-radius:20px;
+  padding:24px;max-width:380px;width:90%;text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);position:relative;z-index:2;
+}
+.result-trophy{font-size:4rem;display:block;margin-bottom:6px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--text-dark);margin-bottom:4px;}
+.result-winner{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:16px;}
+.result-winner.blue{color:var(--blue-team);}
+.result-winner.red{color:var(--red-team);}
+.result-winner.draw{color:#555;}
+.result-scores{
+  display:flex;gap:16px;justify-content:center;margin-bottom:20px;
+}
+.result-score-box{
+  flex:1;padding:12px;border-radius:12px;border:3px solid rgba(0,0,0,0.1);
+}
+.result-score-box.blue{background:linear-gradient(180deg,#5C6BC0,#1565C0);color:#fff;}
+.result-score-box.red{background:linear-gradient(180deg,#EF5350,#B71C1C);color:#fff;}
+.result-score-name{font-family:'Fredoka One',cursive;font-size:0.85rem;margin-bottom:4px;}
+.result-score-num{font-family:'Fredoka One',cursive;font-size:2rem;}
+.result-btns{display:flex;gap:10px;justify-content:center;}
+.result-btns button{
+  flex:1;max-width:130px;padding:10px;border-radius:20px;
+  border:3px solid rgba(0,0,0,0.15);font-family:'Fredoka One',cursive;font-size:1rem;
+  cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,0.2);transition:transform 0.1s;color:#fff;
+}
+.result-btns button:active{transform:translateY(2px);}
+.btn-playagain{background:linear-gradient(180deg,#43A047,#2E7D32);}
+.btn-menu-r{background:linear-gradient(180deg,#F57C00,#E65100);}
+
+/* Stars confetti */
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;opacity:0;z-index:60;animation:confettiFall 2s ease-in forwards;}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-20px) rotate(0deg);}100%{opacity:0;transform:translateY(300px) rotate(720deg);}}
+
+/* Pause modal special */
+.pause-info{font-size:0.8rem;color:#666;margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div id="game">
+  <!-- BACKGROUND -->
+  <div class="bg"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+  <div class="grass-strip"></div>
+  <div class="tree tree-l1"><div class="tree-foliage"></div><div class="tree-trunk"></div></div>
+  <div class="tree tree-l2"><div class="tree-foliage"></div><div class="tree-trunk"></div></div>
+  <div class="tree tree-r1"><div class="tree-foliage"></div><div class="tree-trunk"></div></div>
+  <div class="tree tree-r2"><div class="tree-foliage"></div><div class="tree-trunk"></div></div>
+  <div class="post post-l"></div>
+  <div class="post post-r"></div>
+
+  <!-- SCREEN: MAIN MENU -->
+  <div class="screen active" id="s-menu">
+    <div style="margin-bottom:24px;text-align:center;position:relative;z-index:2;">
+      <div class="menu-title">🏆 Math Tug of War</div>
+      <div class="menu-subtitle">Adu Kecepatan Berhitung!</div>
+    </div>
+    
+<div style="background:rgba(255,255,255,0.15);padding:10px 20px;border-radius:12px;color:white;text-align:center;margin-bottom:15px;">
+  <div><b>🏆 High Score Biru:</b> <span id="highscore-blue">0</span></div>
+  <div><b>🏆 High Score Merah:</b> <span id="highscore-red">0</span></div>
+</div>
+<div class="menu-btns">
+      <button class="mbtn mbtn-start" onclick="showScreen('s-team')"><span class="mbtn-icon">⚔️</span> Main Sekarang</button>
+      <button class="mbtn mbtn-help" onclick="showScreen('s-instruction')"><span class="mbtn-icon">📖</span> Cara Main</button><button class="mbtn" style="background:linear-gradient(180deg,#e53935,#b71c1c)" onclick="resetAllScores()"><span class="mbtn-icon">🗑️</span> Reset Score</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: TEAM SELECT -->
+  <div class="screen" id="s-team">
+    <div class="panel">
+      <div class="panel-header">⚔️ Pilih Tim Kamu</div>
+      <div class="panel-sub">Siapa yang akan kamu bela?</div>
+      <div class="teams-row">
+        <div class="team-card blue-card selected" id="card-blue" onclick="selectTeam('blue')">
+          <div class="team-card-title">🔵 Tim Biru</div>
+          <div class="team-art">🧙‍♂️</div>
+          <button class="team-choose-btn">Pilih Tim Ini</button>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="team-card red-card" id="card-red" onclick="selectTeam('red')">
+          <div class="team-card-title">🔴 Tim Merah</div>
+          <div class="team-art">🧝‍♀️</div>
+          <button class="team-choose-btn">Pilih Tim Ini</button>
+        </div>
+      </div>
+      <div class="math-tip">
+        <span class="math-tip-icon">💡</span>
+        <span class="math-tip-text">Jawab soal matematika dengan cepat dan benar untuk menarik tali ke arahmu!</span>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn btn-back" onclick="showScreen('s-menu')">← Kembali</button>
+        <button class="nav-btn btn-next" onclick="showScreen('s-mode')">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: MODE SELECT -->
+  <div class="screen" id="s-mode">
+    <div class="panel">
+      <div class="panel-header">🎯 Pilih Mode</div>
+      <div class="panel-sub">Seberapa keras tantanganmu?</div>
+      <div class="mode-cards">
+        <div class="mode-card selected" id="mode-easy" onclick="selectMode('easy',this)">
+          <span class="mode-icon">🌱</span>
+          <div class="mode-name">Mudah</div>
+          <div class="mode-desc">+/− sampai 20<br>Waktu 15 detik</div>
+        </div>
+        <div class="mode-card" id="mode-medium" onclick="selectMode('medium',this)">
+          <span class="mode-icon">🌟</span>
+          <div class="mode-name">Sedang</div>
+          <div class="mode-desc">+/−/× sampai 50<br>Waktu 10 detik</div>
+        </div>
+        <div class="mode-card" id="mode-hard" onclick="selectMode('hard',this)">
+          <span class="mode-icon">🔥</span>
+          <div class="mode-name">Sulit</div>
+          <div class="mode-desc">+/−/×/÷<br>Waktu 7 detik</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn btn-back" onclick="showScreen('s-team')">← Kembali</button>
+        <button class="nav-btn btn-next" onclick="startCountdown()">Mulai! →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: INSTRUCTION -->
+  <div class="screen" id="s-instruction">
+    <div class="instruction-box">
+      <div class="instruction-header">📖 Cara Main</div>
+      <ul class="instruction-list">
+        <li>⚔️ Pilih tim kamu — Biru atau Merah</li>
+        <li>🧮 Soal matematika akan muncul di papan tulis</li>
+        <li>✅ Jawab dengan benar = tali tertarik ke sisimu</li>
+        <li>❌ Jawab salah / waktu habis = tali ke lawan</li>
+        <li>🏆 Tarik tali hingga melewati garis kemenangan!</li>
+        <li>⏱️ Semakin cepat, semakin baik nilainya</li>
+        <li>🎯 10 ronde per pertandingan</li>
+      </ul>
+      <button class="ok-btn" onclick="showScreen('s-menu')">✔ Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: COUNTDOWN -->
+  <div class="screen" id="s-countdown">
+    <div class="countdown-num" id="countdown-num">3</div>
+    <div class="countdown-label" id="countdown-label">Bersiap...</div>
+  </div>
+
+  <!-- SCREEN: GAMEPLAY -->
+  <div class="screen" id="s-game">
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-team">
+        <div class="hud-team-box hud-blue"><span id="hud-blue-icon">🧙‍♂️</span> <span id="hud-blue-name">Tim Biru</span></div>
+        <div class="hud-score">⭐ <span id="score-blue">0</span></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-timer-box">⏱️ <span id="hud-timer">15</span>s</div>
+        <div class="hud-round" id="hud-round">Ronde 1 / 10</div>
+        <div style="display:flex;gap:6px;margin-top:3px;">
+          <div class="hud-icon-btn" onclick="openPause()" title="Pause">⏸️</div>
+        </div>
+      </div>
+      <div class="hud-team" style="align-items:flex-end;">
+        <div class="hud-team-box hud-red"><span id="hud-red-name">Tim Merah</span> <span id="hud-red-icon">🧝‍♀️</span></div>
+        <div class="hud-score"><span id="score-red">0</span> ⭐</div>
+      </div>
+    </div>
+
+    <!-- Characters -->
+    <div class="characters">
+      <div class="char char-blue" id="char-blue">🧙‍♂️</div>
+      <div class="char char-red" id="char-red">🧝‍♀️</div>
+    </div>
+
+    <!-- Rope -->
+    <div class="rope-area">
+      <div class="rope-line"></div>
+      <div class="win-marker win-marker-l"></div>
+      <div class="win-marker win-marker-r"></div>
+      <div class="rope-flag" id="rope-flag" style="left:50%;"></div>
+    </div>
+
+    <!-- Power Bar -->
+    <div class="power-section">
+      <div class="power-label">KEKUATAN TIM</div>
+      <div class="power-bar-wrap">
+        <div class="power-bar-blue" id="power-bar" style="width:50%;"></div>
+        <span class="power-pct-blue" id="pct-blue">50%</span>
+        <span class="power-pct-red" id="pct-red">50%</span>
+      </div>
+    </div>
+
+    <!-- Blackboard -->
+    <div class="blackboard">
+      <div class="bb-header" id="bb-header">SOAL MATEMATIKA</div>
+      <div class="bb-question" id="bb-question">2 + 3 = ?</div>
+      <div class="bb-answer-reveal" id="bb-reveal">✅ Jawaban: <span id="bb-correct-ans"></span></div>
+    </div>
+
+    <!-- Answer Buttons -->
+    <div class="answer-area">
+      <div class="answer-grid" id="answer-grid"></div>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback-banner" id="feedback-banner"></div>
+
+    <!-- Timer bar bawah -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:rgba(0,0,0,0.3);z-index:8;">
+      <div id="timer-progress" style="height:100%;width:100%;background:#FFD600;transition:width 0.1s linear;border-radius:0 3px 3px 0;"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: RESULT -->
+  <div class="screen" id="s-result">
+    <div class="result-panel" id="result-panel">
+      <span class="result-trophy" id="result-trophy">🏆</span>
+      <div class="result-title" id="result-title">Game Over!</div>
+      <div class="result-winner" id="result-winner"></div>
+      <div class="result-scores">
+        <div class="result-score-box blue">
+          <div class="result-score-name">🧙‍♂️ Tim Biru</div>
+          <div class="result-score-num" id="final-blue">0</div>
+        </div>
+        <div class="result-score-box red">
+          <div class="result-score-name">🧝‍♀️ Tim Merah</div>
+          <div class="result-score-num" id="final-red">0</div>
+        </div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-playagain" onclick="replayGame()">🔄 Main Lagi</button>
+        <button class="btn-menu-r" onclick="showScreen('s-menu')">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAUSE -->
+  <div class="modal-bg" id="modal-pause">
+    <div class="modal">
+      <span class="modal-icon">⏸️</span>
+      <div class="modal-title">Game Dijeda</div>
+      <div class="modal-body pause-info">Istirahat sebentar ya! Lanjutkan atau keluar ke menu.</div>
+      <div class="modal-btns">
+        <button class="btn-modal-cancel" onclick="closePause()">▶ Lanjut</button>
+        <button class="btn-modal-ok" onclick="exitToMenu()">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM EXIT -->
+  <div class="modal-bg" id="modal-exit">
+    <div class="modal">
+      <span class="modal-icon">🚪</span>
+      <div class="modal-title">Keluar Game?</div>
+      <div class="modal-body">Progres game akan hilang. Yakin ingin kembali ke menu?</div>
+      <div class="modal-btns">
+        <button class="btn-modal-cancel" onclick="closeModal('modal-exit')">Batal</button>
+        <button class="btn-modal-ok" onclick="forceExitMenu()">Keluar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== STATE ==========
+let selectedTeam = 'blue';
+let selectedMode = 'easy';
+let playerTeam = 'blue';
+let scoreBlue = 0, scoreRed = 0;
+let ropePos = 50; // 0=blue win zone, 100=red win zone
+let round = 0;
+const TOTAL_ROUNDS = 10;
+let currentAnswer = 0;
+let timerInterval = null, timerLeft = 0;
+let answering = false;
+let paused = false;
+let gameOver = false;
+
+const MODES = {
+  easy:   { time: 15, label: 'Mudah',  ops: ['+','-'],         range: [1,20]  },
+  medium: { time: 10, label: 'Sedang', ops: ['+','-','×'],     range: [1,30]  },
+  hard:   { time: 7,  label: 'Sulit',  ops: ['+','-','×','÷'], range: [2,15]  }
+};
+
+
+const STORAGE_KEY='mtow_save_v2';
+
+function saveData(){
+  const data={
+    scoreBlue,scoreRed,
+    highBlue:Math.max(scoreBlue,(loadDataRaw().highBlue||0)),
+    highRed:Math.max(scoreRed,(loadDataRaw().highRed||0))
+  };
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  renderHighScores();
+}
+
+function loadDataRaw(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}
+  catch(e){return {};}
+}
+
+function loadData(){
+  const d=loadDataRaw();
+  scoreBlue=d.scoreBlue||0;
+  scoreRed=d.scoreRed||0;
+
+  const sb=document.getElementById('score-blue');
+  const sr=document.getElementById('score-red');
+  if(sb) sb.textContent=scoreBlue;
+  if(sr) sr.textContent=scoreRed;
+  renderHighScores();
+}
+
+function renderHighScores(){
+  const d=loadDataRaw();
+  const hb=document.getElementById('highscore-blue');
+  const hr=document.getElementById('highscore-red');
+  if(hb) hb.textContent=d.highBlue||0;
+  if(hr) hr.textContent=d.highRed||0;
+}
+
+function resetAllScores(){
+  localStorage.removeItem(STORAGE_KEY);
+  alert('Semua score dan high score berhasil dihapus!');
+  location.reload();
+}
+
+window.addEventListener('load',loadData);
+
+// ========== NAVIGATION ==========
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ========== TEAM & MODE SELECT ==========
+function selectTeam(t) {
+  selectedTeam = t;
+  document.getElementById('card-blue').classList.toggle('selected', t==='blue');
+  document.getElementById('card-red').classList.toggle('selected', t==='red');
+}
+
+function selectMode(m, el) {
+  selectedMode = m;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ========== COUNTDOWN ==========
+function startCountdown() {
+  showScreen('s-countdown');
+  let n = 3;
+  const el = document.getElementById('countdown-num');
+  const lb = document.getElementById('countdown-label');
+  function tick() {
+    if (n > 0) {
+      el.textContent = n;
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = 'cdPulse 1s ease-out';
+      lb.textContent = n === 3 ? 'Bersiap...' : n === 2 ? 'Fokus...' : 'Ya!';
+      n--;
+      setTimeout(tick, 900);
+    } else {
+      el.textContent = '🚀';
+      lb.textContent = 'Mulai!';
+      setTimeout(initGame, 700);
+    }
+  }
+  tick();
+}
+
+// ========== GAME INIT ==========
+function initGame() {
+  playerTeam = selectedTeam;
+  scoreBlue = 0; scoreRed = 0;
+  ropePos = 50; round = 0; gameOver = false;
+
+  document.getElementById('score-blue').textContent = 0;
+  document.getElementById('score-red').textContent = 0;
+  updateRope();
+  updatePower();
+
+  const isBlue = playerTeam === 'blue';
+  document.getElementById('hud-blue-name').textContent = isBlue ? 'Kamu (Biru)' : 'Tim Biru';
+  document.getElementById('hud-red-name').textContent = !isBlue ? 'Kamu (Merah)' : 'Tim Merah';
+
+  showScreen('s-game');
+  nextQuestion();
+}
+
+// ========== QUESTION ==========
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+
+function genQuestion() {
+  const cfg = MODES[selectedMode];
+  const ops = cfg.ops;
+  const op = ops[Math.floor(Math.random()*ops.length)];
+  const [lo, hi] = cfg.range;
+  let a, b, ans;
+  if (op==='+') { a=randInt(lo,hi); b=randInt(lo,hi); ans=a+b; }
+  else if (op==='-') { a=randInt(lo,hi); b=randInt(0,a); ans=a-b; }
+  else if (op==='×') { a=randInt(2,selectedMode==='hard'?12:9); b=randInt(2,selectedMode==='hard'?12:9); ans=a*b; }
+  else { b=randInt(2,9); ans=randInt(2,9); a=b*ans; }
+  return { text:`${a} ${op} ${b} = ?`, answer:ans };
+}
+
+function genChoices(correct) {
+  const set = new Set([correct]);
+  let tries = 0;
+  while (set.size < 4 && tries++ < 60) {
+    const d = randInt(-Math.max(5,Math.floor(correct*0.3)), Math.max(5,Math.floor(correct*0.3)));
+    if (d !== 0 && correct+d >= 0) set.add(correct+d);
+  }
+  return [...set].sort(()=>Math.random()-0.5);
+}
+
+function nextQuestion() {
+  if (gameOver) return;
+  if (round >= TOTAL_ROUNDS) { endGame('rounds'); return; }
+  round++;
+  document.getElementById('hud-round').textContent = `Ronde ${round} / ${TOTAL_ROUNDS}`;
+  const q = genQuestion();
+  currentAnswer = q.answer;
+
+  document.getElementById('bb-question').textContent = q.text;
+  document.getElementById('bb-header').textContent = `RONDE ${round} / ${TOTAL_ROUNDS}`;
+  const reveal = document.getElementById('bb-reveal');
+  reveal.classList.remove('show');
+
+  // Build answer buttons
+  const grid = document.getElementById('answer-grid');
+  grid.innerHTML = '';
+  genChoices(currentAnswer).forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'ans-btn';
+    btn.textContent = c;
+    btn.onclick = () => handleAnswer(c, btn);
+    grid.appendChild(btn);
+  });
+
+  answering = true;
+  startTimer();
+}
+
+// ========== TIMER ==========
+function startTimer() {
+  clearInterval(timerInterval);
+  timerLeft = MODES[selectedMode].time;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (paused) return;
+    timerLeft -= 0.1;
+    updateTimerDisplay();
+    if (timerLeft <= 0) {
+      clearInterval(timerInterval);
+      if (answering) timeUp();
+    }
+  }, 100);
+}
+
+function updateTimerDisplay() {
+  const pct = Math.max(0, timerLeft / MODES[selectedMode].time * 100);
+  document.getElementById('hud-timer').textContent = Math.ceil(timerLeft);
+  const bar = document.getElementById('timer-progress');
+  bar.style.width = pct + '%';
+  bar.style.background = pct > 50 ? '#FFD600' : pct > 25 ? '#FF9800' : '#F44336';
+}
+
+function timeUp() {
+  answering = false;
+  showFeedback('⏰ Waktu Habis!', 'wrong');
+  revealAnswer();
+  disableButtons();
+  // CPU wins this round
+  const loseSide = playerTeam;
+  adjustRope(loseSide === 'blue' ? 'red' : 'blue');
+  scoreRed += (playerTeam === 'blue' ? 1 : 0);
+  scoreBlue += (playerTeam === 'red' ? 1 : 0);
+  updateScoreDisplay();
+  setTimeout(checkRopeWin, 1300);
+}
+
+// ========== ANSWER ==========
+function handleAnswer(val, btn) {
+  if (!answering || paused) return;
+  answering = false;
+  clearInterval(timerInterval);
+
+  disableButtons();
+
+  if (val === currentAnswer) {
+    btn.classList.add('correct');
+    showFeedback('✅ Benar!', 'right');
+    pulseChar(playerTeam);
+    adjustRope(playerTeam);
+    if (playerTeam==='blue') scoreBlue++; else scoreRed++;
+  } else {
+    btn.classList.add('wrong');
+    // mark correct
+    document.querySelectorAll('.ans-btn').forEach(b => {
+      if (parseInt(b.textContent) === currentAnswer) b.classList.add('correct');
+    });
+    showFeedback('❌ Salah!', 'wrong');
+    const enemy = playerTeam==='blue'?'red':'blue';
+    pulseChar(enemy);
+    adjustRope(enemy);
+    if (enemy==='blue') scoreBlue++; else scoreRed++;
+  }
+
+  revealAnswer();
+  updateScoreDisplay();
+  setTimeout(checkRopeWin, 1300);
+}
+
+function disableButtons() {
+  document.querySelectorAll('.ans-btn').forEach(b => b.disabled = true);
+}
+
+function revealAnswer() {
+  const el = document.getElementById('bb-reveal');
+  document.getElementById('bb-correct-ans').textContent = currentAnswer;
+  el.classList.add('show');
+}
+
+// ========== ROPE ==========
+function adjustRope(winner) {
+  const pull = 10;
+  if (winner === 'blue') ropePos = Math.max(5, ropePos - pull);
+  else ropePos = Math.min(95, ropePos + pull);
+  updateRope();
+  updatePower();
+}
+
+function updateRope() {
+  document.getElementById('rope-flag').style.left = ropePos + '%';
+}
+
+function updatePower() {
+  const bluePct = 100 - ropePos;
+  document.getElementById('power-bar').style.width = bluePct + '%';
+  document.getElementById('pct-blue').textContent = Math.round(bluePct) + '%';
+  document.getElementById('pct-red').textContent = Math.round(ropePos) + '%';
+}
+
+function checkRopeWin() {
+  if (ropePos <= 18) { endGame('blue'); return; }
+  if (ropePos >= 82) { endGame('red'); return; }
+  if (round >= TOTAL_ROUNDS) { endGame('rounds'); return; }
+  nextQuestion();
+}
+
+// ========== SCORE ==========
+function updateScoreDisplay() {
+  document.getElementById('score-blue').textContent = scoreBlue;
+  document.getElementById('score-red').textContent = scoreRed;
+  saveData();
+}
+
+// ========== CHARACTER ANIMATION ==========
+function pulseChar(team) {
+  const el = document.getElementById('char-' + team);
+  el.classList.remove('pulling-left','pulling-right');
+  void el.offsetWidth;
+  el.classList.add(team==='blue' ? 'pulling-left' : 'pulling-right');
+  setTimeout(() => el.classList.remove('pulling-left','pulling-right'), 500);
+}
+
+// ========== FEEDBACK ==========
+function showFeedback(text, type) {
+  const el = document.getElementById('feedback-banner');
+  el.className = 'feedback-banner';
+  void el.offsetWidth;
+  el.textContent = text;
+  el.className = 'feedback-banner ' + type;
+  setTimeout(() => { el.className = 'feedback-banner'; }, 1200);
+}
+
+// ========== END GAME ==========
+function endGame(reason) {
+  gameOver = true;
+  clearInterval(timerInterval);
+  document.querySelectorAll('.ans-btn').forEach(b => b.disabled = true);
+
+  let winner = null;
+  if (reason === 'blue') winner = 'blue';
+  else if (reason === 'red') winner = 'red';
+  else winner = scoreBlue > scoreRed ? 'blue' : scoreRed > scoreBlue ? 'red' : 'draw';
+
+  spawnConfetti(winner);
+
+  setTimeout(() => {
+    document.getElementById('final-blue').textContent = scoreBlue;
+    document.getElementById('final-red').textContent = scoreRed;
+
+    const trophy = document.getElementById('result-trophy');
+    const title = document.getElementById('result-title');
+    const winnerEl = document.getElementById('result-winner');
+
+    if (winner === 'draw') {
+      trophy.textContent = '🤝';
+      title.textContent = 'Seri!';
+      winnerEl.textContent = 'Pertandingan sangat ketat!';
+      winnerEl.className = 'result-winner draw';
+    } else {
+      const isPlayer = winner === playerTeam;
+      trophy.textContent = isPlayer ? '🏆' : '😢';
+      title.textContent = isPlayer ? 'Kamu Menang!' : 'Kamu Kalah!';
+      const name = winner === 'blue' ? 'Tim Biru 🧙‍♂️' : 'Tim Merah 🧝‍♀️';
+      winnerEl.textContent = name + ' memenangkan pertandingan!';
+      winnerEl.className = 'result-winner ' + winner;
+    }
+
+    showScreen('s-result');
+  }, 600);
+}
+
+// ========== CONFETTI ==========
+function spawnConfetti(winner) {
+  const colors = winner==='blue' ? ['#1565C0','#42A5F5','#FFD600','#fff']
+               : winner==='red'  ? ['#B71C1C','#EF5350','#FFD600','#fff']
+               : ['#FFD600','#4CAF50','#2196F3','#fff'];
+  const game = document.getElementById('game');
+  for (let i=0;i<40;i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random()*100 + '%';
+    el.style.top = '-20px';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDelay = (Math.random()*1.5) + 's';
+    el.style.animationDuration = (1.5+Math.random()*1.5) + 's';
+    el.style.transform = `rotate(${Math.random()*360}deg)`;
+    game.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+}
+
+// ========== PAUSE ==========
+function openPause() {
+  paused = true;
+  document.getElementById('modal-pause').classList.add('open');
+}
+function closePause() {
+  paused = false;
+  document.getElementById('modal-pause').classList.remove('open');
+}
+function exitToMenu() {
+  document.getElementById('modal-pause').classList.remove('open');
+  document.getElementById('modal-exit').classList.add('open');
+}
+function forceExitMenu() {
+  clearInterval(timerInterval);
+  closeModal('modal-exit');
+  paused = false;
+  gameOver = true;
+  showScreen('s-menu');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ========== REPLAY ==========
+function replayGame() {
+  showScreen('s-mode');
+}
+</script>
+</body>
+</html>
